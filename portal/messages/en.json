@@ -270,6 +270,72 @@
     },
     "badge": "AWS Amplify Hackathon"
   },
+  "demo": {
+    "open": "Try the demo",
+    "home": "Back to home",
+    "title": "Payroll app review demo",
+    "intro": "Play the reviewer and the developer. Reject the original submission, send in the prepared fix, then approve the revised app.",
+    "disclosure": "This guided demo uses a sample review. Your actions stay in this tab and do not create accounts, call an AI model, or deploy an app.",
+    "flow": "Review workflow",
+    "phase": {
+      "reject": "Reject",
+      "fix": "Fix",
+      "approve": "Approve"
+    },
+    "version1": "Payroll app · v1",
+    "version3": "Payroll app · v3",
+    "risk": "Risk score",
+    "issues": "Selected blocking findings are shown in the review.",
+    "clear": "No findings in the revised sample.",
+    "history": "Decision history",
+    "submitted": "Developer submitted version 1.",
+    "stage": {
+      "review": {
+        "status": "Changes required",
+        "title": "Review the original submission",
+        "text": "The report flags issues that would expose credentials or payroll data. Send the app back to the developer with the findings.",
+        "action": "Reject version 1"
+      },
+      "rejected": {
+        "status": "Rejected",
+        "title": "Submit the prepared fix",
+        "text": "As the developer, review the three changes below. Submit the prepared version for a new review.",
+        "action": "Submit fixed version",
+        "event": "Reviewer rejected version 1 due to blocking findings."
+      },
+      "ready": {
+        "status": "Awaiting approval",
+        "title": "Check the new review",
+        "text": "The revised version scored 0. As the reviewer, confirm the changes before approving this version.",
+        "action": "Approve version 3",
+        "event": "Developer submitted version 3. Review found no issues."
+      },
+      "approved": {
+        "status": "Approved",
+        "title": "Version 3 is approved",
+        "text": "Only the revised version is eligible for deployment in this scenario. The decision history shows how it got there.",
+        "action": "Restart demo",
+        "event": "Reviewer approved version 3 after checking the fixes."
+      }
+    },
+    "finding": {
+      "secret": {
+        "title": "Credential in source code",
+        "issue": "A cloud credential was embedded in the sample configuration.",
+        "fix": "Remove the credential from the source and load it from server-side configuration."
+      },
+      "query": {
+        "title": "Unsafe payroll query",
+        "issue": "The query built its instructions with input supplied by a visitor.",
+        "fix": "Pass input as query parameters and validate it before lookup."
+      },
+      "auth": {
+        "title": "Payroll export without access checks",
+        "issue": "The export lacked a sign-in and permission check.",
+        "fix": "Require a signed-in user with payroll export permission before returning data."
+      }
+    }
+  },
   "login": {
     "about": "About the project",
     "title": "Sign in", "intro": "Apps that employees build get reviewed here before they go live.", "email": "Email", "password": "Password",

@@ -1,12 +1,16 @@
 "use client";
 
 import { Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import styles from "./architecture.module.css";
 
 type NodeId = "dev" | "reviewer" | "operator" | "server" | "signin" | "rules" | "db" | "bedrock" | "deployer" | "app";
 type EdgeId = "devServer" | "reviewerServer" | "operatorServer" | "serverSignin" | "serverRules" | "serverDb" | "serverBedrock" | "serverDeployer" | "deployerDb" | "deployerApp";
 type Box = [x: number, y: number, width: number, height: number];
 type Point = [x: number, y: number];
+/** A line followed in a step. "-" in front means against the way it is drawn. */
+type Hop = EdgeId | `-${EdgeId}`;
+type Step = { nodes: NodeId[]; edges: Hop[] };
 type Layout = { size: Point; group: Box; nodes: Record<NodeId, Box>; edges: Record<EdgeId, Point[]> };
 
 export interface ArchitectureText {
@@ -83,18 +87,18 @@ const TALL: Layout = {
   },
 };
 
-/** What lights up at each step, in the order of the texts. */
-const FLOWS: { nodes: NodeId[]; edges: EdgeId[] }[][] = [
+/** What lights up at each step, in the order of the texts. Boxes and lines are listed in the order the work passes them. */
+const FLOWS: Step[][] = [
   [
     { nodes: ["dev", "server", "signin"], edges: ["devServer", "serverSignin"] },
     { nodes: ["server", "db"], edges: ["serverDb"] },
     { nodes: ["server", "rules"], edges: ["serverRules"] },
     { nodes: ["server", "bedrock"], edges: ["serverBedrock"] },
-    { nodes: ["db", "server", "dev"], edges: ["serverDb", "devServer"] },
+    { nodes: ["db", "server", "dev"], edges: ["-serverDb", "-devServer"] },
   ],
   [
     { nodes: ["reviewer", "server"], edges: ["reviewerServer"] },
-    { nodes: ["server", "db"], edges: ["reviewerServer", "serverDb"] },
+    { nodes: ["reviewer", "server", "db"], edges: ["reviewerServer", "serverDb"] },
     { nodes: ["server", "deployer"], edges: ["serverDeployer"] },
     { nodes: ["deployer", "db"], edges: ["deployerDb"] },
     { nodes: ["deployer", "app"], edges: ["deployerApp"] },
@@ -102,8 +106,8 @@ const FLOWS: { nodes: NodeId[]; edges: EdgeId[] }[][] = [
   [
     { nodes: ["server", "db"], edges: ["serverDb"] },
     { nodes: ["operator", "server", "signin"], edges: ["operatorServer", "serverSignin"] },
-    { nodes: ["db", "server"], edges: ["serverDb"] },
-    { nodes: ["operator", "server"], edges: ["operatorServer"] },
+    { nodes: ["db", "server"], edges: ["-serverDb"] },
+    { nodes: ["server", "operator"], edges: ["-operatorServer"] },
   ],
 ];
 const STEP_MS = 4500;
@@ -137,8 +141,8 @@ export function Architecture({ text, dashed }: { text: ArchitectureText; dashed:
   return (
     <div ref={root}>
       <div className="rounded-lg border border-line bg-panel p-3 sm:p-6">
-        <Diagram layout={WIDE} text={text} now={now} dashed={dashed} className="hidden lg:block" />
-        <Diagram layout={TALL} text={text} now={now} dashed={dashed} tall className="mx-auto max-w-md lg:hidden" />
+        <Diagram layout={WIDE} text={text} now={now} at={`${flow}-${step}`} dashed={dashed} className="hidden lg:block" />
+        <Diagram layout={TALL} text={text} now={now} at={`${flow}-${step}`} dashed={dashed} tall className="mx-auto max-w-md lg:hidden" />
         <p className="mt-4 flex items-center gap-2 text-sm text-soft">
           <span aria-hidden className="w-6 shrink-0 border-t-2 border-dashed border-control" />
           {text.legend}
@@ -200,10 +204,12 @@ export function Architecture({ text, dashed }: { text: ArchitectureText; dashed:
   );
 }
 
-function Diagram({ layout, text, now, dashed, tall = false, className }: { layout: Layout; text: ArchitectureText; now: { nodes: NodeId[]; edges: EdgeId[] }; dashed: NodeId[]; tall?: boolean; className: string }) {
+function Diagram({ layout, text, now, at, dashed, tall = false, className }: { layout: Layout; text: ArchitectureText; now: Step; at: string; dashed: NodeId[]; tall?: boolean; className: string }) {
   const [gx, gy, gw, gh] = layout.group;
   const edges = Object.entries(layout.edges) as [EdgeId, Point[]][];
-  const lit = (id: EdgeId) => now.edges.includes(id);
+  const hops = now.edges.map((hop) => (hop.startsWith("-") ? { id: hop.slice(1) as EdgeId, back: true } : { id: hop as EdgeId, back: false }));
+  const lit = (id: EdgeId) => hops.some((hop) => hop.id === id);
+  const order = (i: number) => ({ "--i": i }) as CSSProperties;
   return (
     <svg viewBox={`0 0 ${layout.size.join(" ")}`} role="img" aria-label={text.diagram} className={`w-full ${className}`}>
       <rect x={gx} y={gy} width={gw} height={gh} rx={14} className="fill-paper stroke-main" strokeWidth={1.5} />
@@ -217,12 +223,23 @@ function Diagram({ layout, text, now, dashed, tall = false, className }: { layou
           {text.groupText}
         </text>
       )}
-      {/* Lit lines last, so that nothing covers them. */}
-      {[...edges].sort(([a], [b]) => Number(lit(a)) - Number(lit(b))).map(([id, points]) => (
-        <polyline key={id} points={points.join(" ")} fill="none" strokeLinejoin="round" className={`transition-[stroke] duration-300 ${lit(id) ? "stroke-main" : "stroke-control/60"}`} strokeWidth={lit(id) ? (tall ? 2.5 : 4) : 2} />
+      {edges.filter(([id]) => !lit(id)).map(([id, points]) => (
+        <polyline key={id} points={points.join(" ")} fill="none" strokeLinejoin="round" className="stroke-control/60" strokeWidth={2} />
       ))}
+      {/* Lit lines last, so that nothing covers them. The key starts them again at every step. */}
+      {hops.map(({ id, back }, i) => {
+        const points = (back ? [...layout.edges[id]].reverse() : layout.edges[id]).join(" ");
+        return (
+          <g key={`${at}-${id}`} style={order(i)} fill="none" strokeLinejoin="round" strokeLinecap="round">
+            <polyline points={points} className="stroke-control/60" strokeWidth={2} />
+            <polyline points={points} pathLength={1} className={`${styles.draw} stroke-main`} strokeWidth={tall ? 2.5 : 4} />
+            <polyline points={points} className={`${styles.dots} stroke-panel`} strokeWidth={tall ? 1.5 : 2} strokeDasharray="0.1 13.9" />
+          </g>
+        );
+      })}
       {(Object.entries(layout.nodes) as [NodeId, Box][]).map(([id, [x, y, w, h]]) => {
-        const on = now.nodes.includes(id);
+        const reached = now.nodes.indexOf(id);
+        const on = reached >= 0;
         const [title, detail] = text.nodes[id];
         const stacked = tall ? id !== "server" : id === "server";
         const size = tall ? 26 : 38;
@@ -232,7 +249,7 @@ function Diagram({ layout, text, now, dashed, tall = false, className }: { layou
         const iconY = stacked ? (tall ? y + 24 : cy - 34) : cy;
         return (
           <g key={id}>
-            <rect x={x} y={y} width={w} height={h} rx={10} strokeWidth={on ? 2.5 : 1.5} strokeDasharray={dashed.includes(id) ? "5 4" : undefined} className={`transition-[fill,stroke] duration-300 ${on ? "fill-main-soft stroke-main" : "fill-panel stroke-control"}`} />
+            <rect x={x} y={y} width={w} height={h} rx={10} strokeWidth={on ? 2.5 : 1.5} strokeDasharray={dashed.includes(id) ? "5 4" : undefined} style={on ? order(reached) : undefined} className={`transition-[fill,stroke] duration-300 ${on ? `${styles.reached} fill-main-soft stroke-main` : "fill-panel stroke-control"}`} />
             <image href={`/aws/${AWS_ICON[id]}.svg`} width={size} height={size} x={iconX - size / 2} y={iconY - size / 2} />
             <text x={stacked ? cx : x + (tall ? 140 : 64)} y={stacked ? (tall ? y + 55 : cy + 6) : tall ? cy + 5 : cy - 3} textAnchor={stacked ? "middle" : "start"} fontSize={tall ? (id === "server" ? 14 : 12) : 16} className="fill-ink font-bold">
               {title}

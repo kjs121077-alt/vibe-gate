@@ -39,6 +39,7 @@ const heading = "text-3xl font-bold tracking-tight text-balance break-keep sm:te
 export default async function HomePage() {
   const t = await getTranslations("home");
   const finding = await getTranslations("findings");
+  const demo = await getTranslations("demo");
   // This page has to open even when the sign-in service does not answer.
   const signedIn = Boolean(await getMember().catch(() => null));
   const portal = signedIn ? "/start" : "/login";
@@ -114,7 +115,7 @@ export default async function HomePage() {
     tag: stage === "deploy" && !realDeploy ? <StubTag simulated /> : undefined,
     text: t(`features.${stage}.text`),
     panel: (
-      <div className="grid h-full gap-8 md:grid-cols-[5fr_7fr] lg:gap-14">
+      <div className="grid gap-8 md:h-full md:grid-cols-[5fr_7fr] lg:gap-14">
         <ul className="self-center space-y-5 lg:space-y-7">
           {(t.raw(`features.${stage}.subs`) as Sub[]).map(({ title, text }, i) => (
             <li key={title} className="row flex gap-4" style={order(i)}>
@@ -169,8 +170,8 @@ export default async function HomePage() {
             </h1>
             <p className="mx-auto mt-5 max-w-[26em] text-base leading-[1.7] text-balance text-soft md:mx-0 lg:text-lg">{t("intro")}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-2.5 md:justify-start lg:gap-3">
-              <Link href={portal} className="btn-primary group gap-2 rounded-[10px] px-3.5 py-3.5 text-[15px] max-[350px]:px-2 max-[350px]:text-sm lg:gap-3 lg:px-7 lg:text-base">
-                {t(signedIn ? "open" : "start")}
+              <Link href={signedIn ? portal : "/demo"} className="btn-primary group gap-2 rounded-[10px] px-3.5 py-3.5 text-[15px] max-[350px]:px-2 max-[350px]:text-sm lg:gap-3 lg:px-7 lg:text-base">
+                {signedIn ? t("open") : demo("open")}
                 <ArrowRight aria-hidden size={19} className="motion-safe:transition-transform group-hover:translate-x-1" />
               </Link>
               <a href="#example" className="btn-quiet gap-2 rounded-[10px] border-[#d7d6e0] px-3.5 py-3 text-[15px] max-[350px]:px-2 max-[350px]:text-sm lg:px-6 lg:text-base">
@@ -196,6 +197,9 @@ export default async function HomePage() {
             before={{ label: t("journey.before"), decision: t("journey.rejected"), description: t("journey.beforeText") }}
             after={{ label: t("journey.after"), decision: t("journey.approved"), description: t("journey.afterText") }}
           />
+          <Link href="/demo" className="btn-quiet mt-6 gap-2 rounded-lg">
+            <CirclePlay aria-hidden size={17} />{demo("open")}
+          </Link>
           <details className="group mt-12 border-y border-line">
             <summary className="flex items-center justify-between gap-4 py-6 text-lg font-bold hover:text-main sm:text-xl">
               {t("why.title")} <ChevronDown aria-hidden className="shrink-0 group-open:rotate-180" />
