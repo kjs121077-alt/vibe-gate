@@ -34,11 +34,23 @@ The [public payroll demo](https://preview-mpjz--vibe-gate.amplify.app/demo) lets
 - **Approve with accountability.** A separate reviewer records a decision and its reason. An audit log records decisions against the submitted source.
 - **Inspect deployment and operations.** The deployment workflow checks approval and source integrity. Operators can inspect review and deployment traces for timing and failures.
 
-## Built with AWS Amplify
+## How Amplify supports safe releases
 
-Vibe Gate uses Next.js and AWS Amplify Gen 3 for hosting, sign-in, and the PostgreSQL-backed portal. The AWS Agent Toolkit's Amplify skill guided the local full-stack setup, database migrations, role-based access policies, and preview deployment.
+AWS Amplify Gen 3 hosts the Next.js public demo and the signed-in portal, including authentication and a PostgreSQL backend. That makes it possible to give judges a public walkthrough while enforcing different permissions for developers, reviewers, and operators in the real workflow.
 
-The **public preview** uses rules for security review and simulates deployment. The **local implementation** has been tested with Amazon Bedrock for AI review. An AWS Lambda integration for real deployment with IAM Identity Center is included. Identity Center access was tested on a separate app, and the portal-driven cloud deployment still needs end-to-end verification.
+| Governance need | How Vibe Gate handles it |
+| --- | --- |
+| **Find issues employees can fix** | Rule-based checks flag issues such as embedded credentials and missing authentication, with a file location and suggested fix. The optional Amazon Bedrock review adds findings after detected secrets are masked. The approval decision belongs to a human reviewer. |
+| **Keep approvals tied to the right version** | The portal stores a snapshot of each submission and records its SHA-256 digest with the review and approval. A separate reviewer must approve the version. The deployer checks the digest again before release, so an earlier approval cannot carry over to changed code. |
+| **Limit access and keep decisions traceable** | PostgreSQL row-level policies restrict what each role can read. The audit log records who made each decision and why. Operators can inspect the review and deployment steps, including timing and failures. |
+
+The AWS Agent Toolkit's Amplify skill guided the local full-stack setup, database migrations, role-based access policies, and preview deployment. [Toolkit setup](docs/evidence/01-agent-toolkit-install.md) · [How the Amplify skill shaped the build](docs/evidence/02-amplify-skill-portal-build.md)
+
+### What reviewers can verify
+
+- **Live Amplify preview** — Try rejection, resubmission, and approval without an account. The walkthrough uses sample results. The signed-in preview runs rule-based review and simulates approved-app deployment. [Public demo](https://preview-mpjz--vibe-gate.amplify.app/demo) · [Preview deployment record](docs/evidence/13-preview-deploy-demo-architecture.md)
+- **Real Bedrock review** — The local portal has run a live model review and displayed its findings and suggested fixes. [Bedrock test record](docs/evidence/09-bedrock-first-calls.md)
+- **Cloud release and access checks** — A separate Amplify test app confirmed login enforcement with IAM Identity Center. The deployer is designed to verify access control before publishing approved source. The complete portal-to-AWS release path still needs an end-to-end run. [Access-control test](docs/evidence/11-identity-center-test.md) · [Deployer implementation status](docs/evidence/12-deploy-identity-center-local.md)
 
 ## Run locally
 
