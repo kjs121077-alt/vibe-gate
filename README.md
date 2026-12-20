@@ -1,10 +1,32 @@
 # Vibe Gate
 
-Vibe Gate reviews AI-built internal apps before they ship. Developers submit a version of an app, security reviewers decide whether to approve it, and operators can trace what happened at each step.
+Vibe Gate helps employees practice **safe vibe coding within their company's governance**. Employees can use AI coding tools to build internal apps, then take the app through security review, human approval, and a controlled release.
 
-**[Open the live Amplify preview](https://preview-mpjz--vibe-gate.amplify.app/)** · **AWS Amplify Your Ideas** · **Workplace Efficiency**
+**AWS Amplify Your Ideas** · **Workplace Efficiency**
 
-The public home includes a sample payroll review. Compare the rejected and approved versions to see how the findings and risk score changed. The private portal requires an invited account.
+[Try the payroll app demo without signing in](https://preview-mpjz--vibe-gate.amplify.app/demo) · [Open the Amplify preview](https://preview-mpjz--vibe-gate.amplify.app/)
+
+## Background
+
+An employee who knows a business process can now use AI to build a useful tool in an afternoon. Consider a payroll specialist who builds an app so colleagues can look up their pay. The screen works with test data, but the generated code might put a cloud credential in the source or let anyone export payroll records. Once the link is shared, a working prototype can become an internal tool that handles sensitive data before anyone has reviewed its access controls.
+
+Each team has a different question. The employee needs to know what to fix. The security reviewer needs to see which version was checked, what risks remain, and why it was approved. The operator needs to see which step failed without needing access to the app's source or payroll records.
+
+## Purpose
+
+Vibe Gate gives employees a clear path from AI-built prototype to a release their company can approve. Review findings tell the employee what needs to change. A separate security reviewer records the decision, and the deployment workflow checks that the code still matches the approved version before release. An approval applies to that version of the app, so a later edit needs its own approval. Operators can follow the review and deployment steps in the portal.
+
+```mermaid
+flowchart LR
+    Build["Build with AI"] --> Submit["Submit a version"]
+    Submit --> Scan["Check for security issues"]
+    Scan --> Review{"Security reviewer decides"}
+    Review -->|Changes required| Fix["Fix the findings"]
+    Fix --> Submit
+    Review -->|Approved| Release["Release the approved version"]
+```
+
+The [public payroll demo](https://preview-mpjz--vibe-gate.amplify.app/demo) lets you take both roles. Reject the original version, submit the prepared fix, and approve the revised version after its risk score drops from 100 to 0. The demo uses sample results and shows the decision history as you go.
 
 ## What you can do
 
