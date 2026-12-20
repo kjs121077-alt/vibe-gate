@@ -1,0 +1,26 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "Logs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": [
+        "arn:aws:logs:__REGION__:__ACCOUNT__:log-group:/aws/amplifygen3/vg-*"
+      ]
+    },
+    {
+      "Sid": "CacheInvalidation",
+      "Effect": "Allow",
+      "Action": [
+        "amplifygen3:StartCacheRevalidation",
+        "amplifygen3:ResetCache"
+      ],
+      "Resource": "arn:aws:amplifygen3:__REGION__:__ACCOUNT__:app/vg-*/environment/*/deployment/*"
+    }
+  ]
+}

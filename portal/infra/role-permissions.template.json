@@ -1,0 +1,42 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PushLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": [
+        "arn:aws:logs:__REGION__:__ACCOUNT__:log-group:/aws/amplifygen3/__APP__/build:log-stream:*",
+        "arn:aws:logs:__REGION__:__ACCOUNT__:log-group:/aws/amplifygen3/__APP__/__ENV__/runtime-logs.local:log-stream:*"
+      ]
+    },
+    {
+      "Sid": "CreateLogGroups",
+      "Effect": "Allow",
+      "Action": "logs:CreateLogGroup",
+      "Resource": [
+        "arn:aws:logs:__REGION__:__ACCOUNT__:log-group:/aws/amplifygen3/__APP__/build:*",
+        "arn:aws:logs:__REGION__:__ACCOUNT__:log-group:/aws/amplifygen3/__APP__/__ENV__/runtime-logs.local:*"
+      ]
+    },
+    {
+      "Sid": "CacheInvalidation",
+      "Effect": "Allow",
+      "Action": ["amplifygen3:StartCacheRevalidation", "amplifygen3:ResetCache"],
+      "Resource": "arn:aws:amplifygen3:__REGION__:__ACCOUNT__:app/__APP__/environment/__ENV__/deployment/*"
+    },
+    {
+      "Sid": "BackendConnect",
+      "Effect": "Allow",
+      "Action": "amplifygen3:Connect",
+      "Resource": "arn:aws:amplifygen3:__REGION__:__ACCOUNT__:app/__APP__/environment/__ENV__/branch/*",
+      "Condition": { "StringEquals": { "aws:ResourceAccount": "__ACCOUNT__" } }
+    },
+    {
+      "Sid": "BackendDatabaseToken",
+      "Effect": "Allow",
+      "Action": "signin:CreateOAuth2Token",
+      "Resource": "arn:aws:signin:__REGION__:__ACCOUNT__:service-principal/amplifygen3.amazonaws.com"
+    }
+  ]
+}

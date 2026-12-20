@@ -1,0 +1,19 @@
+{
+  "name": "vibe-gate",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nextjs",
+    "output_directory": ".amplify"
+  },
+  "backend": {
+    "auth": {
+      "appName": "Vibe Gate",
+      // Accounts are created by an administrator; public sign-up is off.
+      "emailAndPassword": { "enabled": true, "disableSignUp": true, "minPasswordLength": 12 }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+.home {
+  --color-ink: #1b1a23;
+  --color-soft: #5a5a6b;
+  --color-main: #7044de;
+  --color-main-hover: #5e34c9;
+  --color-main-soft: #f1ecff;
+  --color-line: #e6e5ee;
+  --color-paper: #f8f7fc;
+  color: var(--color-ink);
+  background: white;
+  letter-spacing: -0.015em;
+}
+
+.home section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+.home summary {
+  list-style: none;
+}
+
+.home summary::-webkit-details-marker {
+  display: none;
+}
+
+.headline {
+  font-size: clamp(1.875rem, 8.9vw, 3.25rem);
+  line-height: 1.21;
+  font-weight: 780;
+  letter-spacing: -0.055em;
+}
+
+@media (min-width: 768px) {
+  .headline {
+    font-size: min(4.55vw, 3.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html):has(.home) {
+    scroll-behavior: smooth;
+  }
+}

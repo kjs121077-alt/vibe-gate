@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: "Pretendard Variable", sans-serif;
+  --font-mono: var(--font-plex-mono), "Pretendard Variable", monospace;
+}
+
+@theme {
+  /* The same values as the "Vibe Gate 테마" variables in Figma. */
+  /* Main: what can be pressed, and what is selected now. */
+  --color-main: #6b4bb4;
+  --color-main-hover: #53398f;
+  --color-main-soft: #f0ecfa;
+
+  /* Secondary: text. */
+  --color-ink: #17213d;
+  --color-soft: #566079;
+  --color-disabled: #77829a;
+
+  /* Background: the page, and the cards on it. */
+  --color-paper: #f5f7fb;
+  --color-panel: #ffffff;
+  --color-line: #dce2ec;
+  --color-control: #8490a8;
+
+  /* Signals carry meaning only: go, hold, stop. As dark and as vivid as the main colour. */
+  --color-go: #186d58;
+  --color-go-bg: #ddf5ec;
+  --color-hold: #82510d;
+  --color-hold-bg: #ffebd6;
+  --color-stop: #a12a4d;
+  --color-stop-bg: #fde9ec;
+
+  /* Charts: main is the first series. */
+  --color-second: #cf7849;
+  --color-neutral: #908cb3;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+@layer base {
+  /* Korean breaks between words, not inside them. */
+  :lang(ko) {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-main);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  summary,
+  label:has(input[type="radio"]) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg border border-line bg-panel;
+  }
+  .field {
+    @apply w-full rounded-md border border-control bg-panel px-3 py-2 text-base sm:text-sm;
+  }
+  .btn-primary,
+  .btn-quiet {
+    @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-semibold whitespace-nowrap disabled:border-transparent disabled:bg-line disabled:text-disabled;
+  }
+  .btn-primary {
+    @apply bg-main text-white hover:bg-main-hover;
+  }
+  .btn-quiet {
+    @apply border border-control bg-panel hover:bg-paper;
+  }
+}

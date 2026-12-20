@@ -1,0 +1,600 @@
+{
+  "shell": { "traces": "Traces",
+    "overview": "Overview", "tagline": "Review and approval for apps that employees build with AI.",
+    "apps": "Apps", "approvals": "Approvals", "audit": "Audit log", "register": "Register an app",
+    "menu": "Menu", "closeMenu": "Close menu", "mainMenu": "Main menu", "signOut": "Sign out", "language": "Language", "skip": "Skip to content",
+    "waiting": "{count} waiting",
+    "role": { "developer": "Developer", "reviewer": "Security reviewer", "operator": "Operations" }
+  },
+  "common": { "stub": "Stub", "simulated": "Simulated", "openLive": "Open live app", "version": "Version {version}" },
+  "status": { "reviewing": "Reviewing", "awaiting_approval": "Awaiting approval", "approved": "Approved", "rejected": "Rejected", "review_failed": "Review failed" },
+  "severity": { "critical": "Critical", "high": "High", "medium": "Medium", "low": "Low" },
+  "band": { "critical": "Critical risk", "high": "High risk", "medium": "Medium risk", "low": "Low risk" },
+  "level": { "public": "Public", "internal": "Internal", "confidential": "Confidential", "restricted": "Restricted" },
+  "levelHint": { "public": "Anyone may see it", "internal": "Any employee may see it", "confidential": "Customer, employee or financial records", "restricted": "Health, government ID or payment data" },
+  "home": {
+    "motion": { "pause": "Pause animation", "play": "Play animation", "prompts": ["Build a leave request app", "Add sign-in for our team"] },
+    "signIn": "Sign in",
+    "open": "Open portal",
+    "tagline": "Build with AI. Ship with confidence",
+    "headline": {
+      "first": "Build with AI.",
+      "accent": "Ship",
+      "second": "with confidence."
+    },
+    "intro": "Vibe Gate checks AI-built internal apps for security issues. Only the approved version can ship.",
+    "see": "Sample review",
+    "hackathon": "An entry to the “Amplify Your Ideas” hackathon on AWS Builder Center.",
+    "journey": {
+      "title": "Payroll app review",
+      "before": "Before · v1",
+      "after": "After · v3",
+      "rejected": "Rejected",
+      "approved": "Approved",
+      "beforeText": "The review found five critical issues, including an exposed key and a payroll API that anyone could access.",
+      "afterText": "No issues were found in the revised code. The security reviewer approved version 3, so only that version can be deployed.",
+      "caption": "Compare the risk scores and decisions from two real reviews of a deliberately vulnerable sample app.",
+      "risk": "Risk score"
+    },
+    "why": {
+      "title": "What changes with Vibe Gate?",
+      "text": "The person who builds the app and the person who approves it have separate roles. Vibe Gate verifies that the code stays the same from review to deployment.",
+      "without": "Shipped as is",
+      "with": "Through Vibe Gate",
+      "rows": [
+        {
+          "before": "Keys and personal data in the code go out with it",
+          "after": "Rules and AI read the source before anything ships"
+        },
+        {
+          "before": "Nobody knows who said it was fine",
+          "after": "A security reviewer decides and gives a reason"
+        },
+        {
+          "before": "The code that runs may not be the code that was checked",
+          "after": "If a single byte differs from what was approved, it stops"
+        }
+      ]
+    },
+    "features": {
+      "title": "Three gates protect every app",
+      "more": "Operations and management",
+      "review": {
+        "title": "Code review",
+        "text": "Find security issues and see suggested fixes by file and line.",
+        "subs": [
+          {
+            "title": "Fixed rules",
+            "text": "Exposed keys, unsafe SQL, APIs with no sign-in"
+          },
+          {
+            "title": "A review that reads",
+            "text": "Problems rules miss, such as access to someone else's data"
+          },
+          {
+            "title": "Suggested code",
+            "text": "Before and after, side by side"
+          }
+        ]
+      },
+      "approve": {
+        "title": "Human approval",
+        "text": "A security reviewer checks the findings and records the reason for each decision.",
+        "subs": [
+          {
+            "title": "Never your own app",
+            "text": "The builder and the approver are different people"
+          },
+          {
+            "title": "Exceptions on record",
+            "text": "Approving with a critical finding is logged as an accepted risk"
+          },
+          {
+            "title": "Hash-chained audit log",
+            "text": "An edited entry shows at once"
+          }
+        ],
+        "log": [
+          "Source submitted",
+          "Review finished",
+          "Rejected",
+          "Approved"
+        ]
+      },
+      "deploy": {
+        "title": "Secure deployment",
+        "text": "Verify access controls and deploy only the exact code that was approved.",
+        "subs": [
+          {
+            "title": "Matches the approval",
+            "text": "A different hash stops the deployment"
+          },
+          {
+            "title": "Sign-in first",
+            "text": "Nothing goes up while it is public"
+          },
+          {
+            "title": "Least privilege",
+            "text": "An app gets its own logs and cache, nothing else"
+          }
+        ],
+        "checks": [
+          "Check the approval",
+          "Match the file hash",
+          "Turn on sign-in",
+          "Upload the source",
+          "Confirm it is blocked"
+        ]
+      },
+      "subs": [
+        {
+          "title": "Operations dashboard",
+          "text": "Runs, failures and AI cost"
+        },
+        {
+          "title": "Step-by-step traces",
+          "text": "Find the slow or stopped step"
+        },
+        {
+          "title": "Copy the fix request",
+          "text": "Paste it into your AI coding tool"
+        },
+        {
+          "title": "AI cost limits",
+          "text": "Per review and per 24 hours"
+        },
+        {
+          "title": "A view for each role",
+          "text": "Developer, reviewer, operator"
+        },
+        {
+          "title": "Zip or GitHub",
+          "text": "Submit a file or a public repository"
+        },
+        {
+          "title": "Korean and English",
+          "text": "The pages and the findings"
+        },
+        {
+          "title": "Agent tool control",
+          "text": "Allow or block each tool call"
+        }
+      ],
+      "planned": "Planned"
+    },
+    "arch": {
+      "title": "How it runs on Amplify",
+      "text": "AWS Amplify runs the pages, the server, the sign-in and the database. Amazon Bedrock does the AI review. Pick a flow to follow a request through the system, step by step.",
+      "play": "Play",
+      "pause": "Pause",
+      "step": "{flow} · Step {step} of {total}",
+      "legend": "Dashed parts are simulated or stand-ins for now.",
+      "diagram": "Vibe Gate architecture",
+      "group": "AWS Amplify",
+      "groupText": "pages · server · sign-in · database",
+      "nodes": {
+        "dev": [
+          "Developer",
+          "built the app"
+        ],
+        "reviewer": [
+          "Reviewer",
+          "approves or rejects"
+        ],
+        "operator": [
+          "Operator",
+          "follows the runs"
+        ],
+        "server": [
+          "Server",
+          "Next.js"
+        ],
+        "signin": [
+          "Sign-in",
+          "invited accounts only"
+        ],
+        "rules": [
+          "Fixed rules",
+          "code, not a model"
+        ],
+        "db": [
+          "PostgreSQL",
+          "row level security"
+        ],
+        "bedrock": [
+          "Amazon Bedrock",
+          "Claude Sonnet 5.5"
+        ],
+        "deployer": [
+          "Deploy worker",
+          "AWS Lambda"
+        ],
+        "app": [
+          "Company app",
+          "Amplify, with sign-in"
+        ]
+      },
+      "flows": [
+        {
+          "title": "When an app is submitted",
+          "steps": [
+            "A developer signs in and submits the source. Only invited people have an account.",
+            "The source is stored exactly as submitted, with its hash.",
+            "Fixed rules look for exposed keys, unsafe SQL and APIs with no sign-in.",
+            "AI reads the source, with secrets masked, and looks for what the rules miss.",
+            "The risk score and the fixes are saved and shown to the developer."
+          ]
+        },
+        {
+          "title": "When it is approved and deployed",
+          "steps": [
+            "A security reviewer sees what blocks approval first.",
+            "They decide and give a reason. The decision and the source hash join the audit log.",
+            "The server hands over a deployment number only. The portal has no permission to create apps.",
+            "The deploy worker checks the approval and the hash in the database again, itself.",
+            "The source goes to the company app only after sign-in is confirmed to be on."
+          ]
+        },
+        {
+          "title": "When operations look into it",
+          "steps": [
+            "Every step of a review or deployment records its time, result and cost. Never the source or the prompt.",
+            "An operator signs in and opens the dashboard.",
+            "The database returns only the rows that role may see. The source and the findings stay hidden.",
+            "They find the step that failed or was slow, and narrow down the cause."
+          ]
+        }
+      ]
+    },
+    "status": {
+      "title": "Project status",
+      "now": "Available now",
+      "next": "In development",
+      "checks": "Source checks by fixed rules, a risk score and advice on each fix",
+      "ai": "AI review on Amazon Bedrock, with suggested code",
+      "approval": "Approval and rejection by a reviewer, with exceptions that accept a risk",
+      "audit": "An audit log whose entries are chained by hash, so that a change shows",
+      "operations": "An operations dashboard with the time and failures of every step",
+      "languages": "English and Korean",
+      "next_deploy": "Deploying to Amplify for real. Today every step is simulated.",
+      "next_ai": "AI review on Amazon Bedrock. At this address, fixed rules stand in for it today.",
+      "next_agents": "Allowing or blocking the tool calls of company AI agents. Not connected yet."
+    },
+    "footer": "Vibe Gate is a hackathon entry and not an official AWS product.",
+    "start": "Get started",
+    "nav": {
+      "features": "Features",
+      "example": "Sample review",
+      "architecture": "Architecture",
+      "status": "Project status"
+    },
+    "badge": "AWS Amplify Hackathon"
+  },
+  "login": {
+    "about": "About the project",
+    "title": "Sign in", "intro": "Apps that employees build get reviewed here before they go live.", "email": "Email", "password": "Password",
+    "submit": "Sign in", "pending": "Signing in…", "noAccess": "Your account has no access to Vibe Gate yet. Ask the security team to add you."
+  },
+  "catalog": { "title": "App catalog", "empty": "No apps yet. Register the first one to have it reviewed.", "app": "App", "owner": "Owner", "level": "Data level", "status": "Status", "updated": "Updated" },
+  "register": { "title": "Register an app", "submit": "Register and review", "pending": "Reviewing…", "name": "App name", "what": "What it does", "data": "Most sensitive data it handles" },
+  "source": {
+    "legend": "Source", "zip": "Upload a zip", "github": "Public GitHub repository", "zipFile": "Zip file", "zipHint": "Up to 4 MB. Leave out node_modules and build output.",
+    "repoUrl": "Repository URL", "repoHint": "The latest commit is copied now. Later pushes need a new review."
+  },
+  "app": {
+    "title": "App", "owner": "Owner", "level": "Data level", "version": "Version", "address": "Address", "openVersion": "Open version {version}",
+    "private": "Only the owner and security reviewers can see the review of this app.",
+    "newVersion": "Submit a new version", "submitNew": "Submit and review", "versions": "Versions", "risk": "Risk {score}", "commit": "{source} at {commit}",
+    "decidedBy": "by {name}: {reason}", "approved": "Approved", "approvedException": "Approved as an exception", "rejected": "Rejected",
+    "later": "Later milestones", "gateway": "Agent gateway", "gatewayText": "Will allow or block each tool call. Not connected yet."
+  },
+  "appTabs": { "label": "App menu", "overview": "Overview", "review": "Review", "deployments": "Deployments", "history": "History" },
+  "progress": { "title": "Progress", "submitted": "Submitted", "reviewed": "Reviewed", "approved": "Approved", "deployed": "Deployed", "done": "done", "now": "in progress", "stopped": "stopped", "later": "not started" },
+  "next": {
+    "decide": "Version {version} is waiting for your decision", "awaiting_approval": "Version {version} is waiting for a reviewer", "approved": "Version {version} is approved", "rejected": "Version {version} was rejected. Fix it and submit again",
+    "score": "Risk score {score}", "toDecide": "Review and decide", "toReview": "See the review", "toDeploy": "Go to deployment"
+  },
+  "report": {
+    "edit": "Code",
+    "before": "Before",
+    "after": "After",
+    "untested": "Suggested by AI, not tested. Check it before you use it.",
+    "noAi": "The AI review can be run again",
+    "noAiText": "It did not finish for this version. The source does not have to be submitted again.",
+    "fixFirst": "{count, plural, one {Fix # critical finding first} other {Fix # critical findings first}}", "noBlocking": "Nothing blocks approval", "clean": "No findings",
+    "copyPrompt": "Copy fix prompt", "copied": "Copied", "copyFailed": "Could not copy",
+    "promptIntro": "A security review of my app \"{name}\" found the problems below. Fix them one by one and leave the rest of the app's behaviour as it is.", "promptOutro": "Then tell me which files you changed and why. Do not write secret values into the code again.",
+    "all": "All", "bySeverity": "Filter by severity", "bySource": "Filter by source", "allSources": "All sources", "sourceRules": "Rules", "sourceAi": "AI review",
+    "blocking": "{count, plural, one {# finding blocks approval} other {# findings block approval}}", "rest": "{count, plural, one {# other finding} other {# other findings}}", "wholeApp": "Whole app", "inFile": "{count, plural, one {# finding} other {# findings}}", "line": "Line {line}",
+    "why": "Why", "now": "Now", "rule": "Rule", "points": "{points, plural, one {# risk point} other {# risk points}}", "noMatch": "No findings match these filters.", "clear": "Clear filters",
+    "versionLabel": "Choose a version", "change": "Since the previous version: {resolved} resolved · {remaining} remaining · {added} new",
+    "counts": "{findings, plural, one {# finding} other {# findings}}, {files, plural, one {# file} other {# files}} read{skipped, plural, =0 {} other {, # skipped}}",
+    "ai": "AI review", "aiFailed": "The AI review did not finish. Only the static checks ran.", "aiStub": "No AI model was called. Fixed rules stand in for Amazon Bedrock in this milestone.",
+    "nothing": "The checks found nothing. They cover common mistakes, not every risk.", "fix": "Fix",
+    "running": "The review is running. This page updates by itself.",
+    "noReview": "This version has no review yet", "noReviewText": "The review stopped before it finished. The submitted source is safe, so you can run it again.", "again": "Run the review again", "pending": "Reviewing…"
+  },
+  "decision": {
+    "approveException": "Approve with exception", "bound": "The decision covers this source only and is kept in the audit log.", "title": "Decision", "own": "You own this app, so another reviewer has to decide.", "approve": "Approve", "reject": "Reject", "pending": "Saving…", "reason": "Reason",
+    "acceptRisk": "To approve, I accept the risk of {count, plural, one {# critical finding} other {# critical findings}}. This is recorded as an exception."
+  },
+  "deploy": {
+    "past": "Past deployments", "resultOk": "Completed", "resultFailed": "Failed", "ofVersion": "Version {version}", "title": "Deployment", "live": "Version {version} is live, for signed-in visitors only.", "stalled": "The deployer stopped reporting. It can continue from this step.", "continue": "Continue", "pending": "Starting…",
+    "failed": "The last deployment failed.", "wasSimulated": "The last deployment was simulated. Nothing was created on AWS, so there is no address.",
+    "notSetUp": "Deploying is not set up on this portal.", "needsApproval": "The latest version has to be approved first.", "blocked": "Version {version} cannot be deployed.",
+    "simulatedHint": "Runs every step against a stand-in. Nothing is created on AWS.", "hint": "Deploys exactly the approved bytes. Visitors have to sign in.", "submit": "Deploy version {version}",
+    "done": "done", "current": "in progress", "notStarted": "not started",
+    "step": {
+      "queued": "Waiting for the deployer", "preparing": "Creating the app with a minimal role", "securing": "Turning on sign-in for visitors",
+      "uploading": "Uploading the approved source", "building": "Building on Amplify", "verifying": "Checking that the site asks for sign-in"
+    }
+  },
+  "approvals": { "title": "Waiting for approval", "empty": "Nothing is waiting. New submissions appear here after their review.", "from": "Version {version} from {name}" },
+  "ops": { "milliseconds": "{value} ms",
+    "title": "Operations", "period": "Period", "periods": { "24h": "24h", "7d": "7d", "30d": "30d" }, "appFilter": "Choose an app", "allApps": "All apps",
+    "attention": "Needs attention", "open": "Open", "stopped": "Stopped", "failed": "Failed", "ok": "Succeeded", "unfinished": "Unfinished", "moreAttention": "{count, plural, one {# more item needs attention.} other {# more items need attention.}}",
+    "reviewStopped": "The review of {app} stopped", "reviewFailed": "The review of {app} failed", "deployStopped": "The deployment of {app} stopped at “{step}”", "deployFailed": "The deployment of {app} failed",
+    "runs": "Runs", "runCount": "{count}", "runKinds": "{reviews} reviews · {deployments} deployments", "success": "Success rate", "failedRuns": "{count} failed{open, plural, =0 {} other { · # unfinished}}",
+    "p95": "Duration (p95)", "p95Note": "95% of runs are faster", "longest": "Longest run", "longestNote": "Shows p95 from 20 runs on",
+    "cost": "AI cost (estimated)", "tokens": "{input} input · {output} output tokens", "noModelCalls": "No AI model was called", "unknown": "Not available",
+    "byTime": "Runs over time", "durations": "Duration (median)", "review": "Reviews", "deployment": "Deployments", "failedSteps": "Where runs fail", "slowSteps": "Slowest steps", "slowStepsNote": "p95 from 20 runs on, before that the maximum",
+    "noFailures": "No step failed in this period.", "empty": "No runs in this period", "asTable": "Show as table", "when": "When", "simulated": "{count, plural, one {# deployment was} other {# deployments were}} simulated and created nothing on AWS.",
+    "seconds": "{value}s", "minutes": "{minutes}m{seconds, select, 0 {} other { {seconds}s}}",
+    "limits": "Remaining limits", "deployedToday": "{count, plural, one {# deployment today} other {# deployments today}}", "noCap": "(no daily cap yet)", "storage": "Database storage: not available",
+    "step": {
+      "read_source": "Read source", "static_checks": "Static rules", "mask_secrets": "Mask secrets", "ai_review": "AI review", "save_result": "Save result",
+      "queued": "Waiting to start", "preparing": "Create the app", "securing": "Turn on sign-in", "uploading": "Upload source", "building": "Build", "verifying": "Check sign-in"
+    }
+  },
+  "traces": {
+    "title": "Traces",
+    "one": "Trace",
+    "search": "Find by trace ID",
+    "find": "Find",
+    "kind": "Type",
+    "allKinds": "All types",
+    "status": "Status",
+    "allStatuses": "Any status",
+    "duration": "Duration",
+    "allDurations": "Any duration",
+    "atLeast": "{time} or longer",
+    "app": "App",
+    "started": "Started",
+    "steps": "Steps",
+    "id": "ID",
+    "version": "Version {version}",
+    "stepCount": "{count, plural, one {# step} other {# steps}}",
+    "failedAt": "Failed at “{step}”",
+    "remove": "Remove this filter",
+    "clear": "Clear filters",
+    "empty": "Nothing ran in this period.",
+    "noMatch": "No runs match these filters.",
+    "notFound": "No trace ID starts like this. Enter at least its first 4 characters. Traces older than 30 days are removed.",
+    "kept": "Traces older than 30 days are removed at the next run.",
+    "pages": "Pages",
+    "first": "Back to newest",
+    "next": "Show older runs",
+    "run": {
+      "ok": "OK",
+      "error": "Failed",
+      "interrupted": "Interrupted",
+      "running": "Not finished",
+      "blocked": "Blocked"
+    },
+    "heading": {
+      "review": "Review of {app}",
+      "deployment": "Deployment of {app}"
+    },
+    "copy": "Copy ID",
+    "copied": "Copied.",
+    "copyFailed": "Could not copy.",
+    "notEnded": "Not finished",
+    "between": "Time between steps",
+    "reason": "Why it failed",
+    "timeline": "Time per step",
+    "notRecorded": "Source and prompts are not recorded.",
+    "noSteps": "No steps were recorded.",
+    "startedAfter": "Started after",
+    "share": "Share of the run",
+    "sameApp": "Other runs of this app",
+    "see": "View trace",
+    "stubbed": "Stub (no AI model is called)",
+    "nothingCreated": "None (simulated)",
+    "fact": {
+      "files_read": "Files read",
+      "files_skipped": "Files skipped",
+      "findings": "Findings",
+      "score": "Risk score",
+      "ai_mode": "AI review mode",
+      "ai_status": "AI review status",
+      "model": "Model",
+      "input_tokens": "Input tokens",
+      "output_tokens": "Output tokens",
+      "estimated_cost_usd": "Estimated cost",
+      "amplify_deployment_id": "Amplify deployment"
+    }
+  },
+  "audit": {
+    "title": "Audit log", "intact": "Hash chain intact", "broken": "Hash chain broken at entry {entry}", "empty": "Nothing recorded yet. Registrations, reviews and decisions appear here.",
+    "number": "#", "time": "Time", "who": "Who", "what": "What", "app": "App", "details": "Details", "hash": "Hash",
+    "version": "version {version}", "simulated": "simulated", "data": "{level} data", "risk": "risk {score}", "findings": "{count, plural, one {# finding} other {# findings}}", "exception": "exception", "reason": "“{reason}”",
+    "action": {
+      "app_registered": "Registered app", "source_submitted": "Submitted source", "review_completed": "Completed review", "review_failed": "Review failed", "review_restarted": "Ran review again",
+      "decision_approved": "Approved", "decision_rejected": "Rejected", "deployment_requested": "Requested deployment", "deployment_continued": "Continued deployment", "deployment_succeeded": "Deployed", "deployment_failed": "Deployment failed"
+    }
+  },
+  "errorPage": { "title": "This page could not be loaded", "text": "The portal could not reach its data. Your work is not affected.", "again": "Try again" },
+  "notFound": { "title": "Not found", "text": "This page does not exist, or you do not have access to it.", "back": "Back to the apps" },
+  "aiSummary": {
+    "stubCritical": "Fix the {count, plural, one {# critical finding} other {# critical findings}} first, then resubmit.",
+    "stubSome": "No critical findings. Check the remaining items before approving.",
+    "stubNone": "The fixed rules found nothing to report."
+  },
+  "errors": {
+    "aiUnavailable": "The AI model did not answer. Run the review again in a few minutes.",
+    "aiBusy": "The AI model is busy. Run the review again in a few minutes.",
+    "aiTimeout": "The AI model took too long. Run the review again.",
+    "aiCutOff": "The AI model’s answer was too long and was cut off. Run the review again, or submit a smaller app.",
+    "aiRefused": "The AI model declined to review this source. A security reviewer has to read it.",
+    "aiUnreadable": "The AI model’s answer could not be read. Run the review again.",
+    "aiNoAccess": "The portal has no access to the AI model. An administrator has to turn it on in Amazon Bedrock.",
+    "aiBadRequest": "Amazon Bedrock did not accept the request. An administrator has to check the model settings.",
+    "aiDailyLimit": "The AI budget for 24 hours is used up. Run the review again later, or have an administrator raise the limit.",
+    "aiCostLimit": "The limit for one review is too low for any source. An administrator has to raise it.",
+    "unexpected": "Something went wrong on our side, and nothing was changed. Try again.",
+    "signInInvalid": "The email or password is not right.",
+    "signInUnavailable": "Sign-in is not available at the moment. Try again in a minute.",
+    "nameShort": "Give the app a name of at least 2 characters.",
+    "nameLong": "Keep the name under 80 characters.",
+    "descriptionLong": "Keep the description under 500 characters.",
+    "levelMissing": "Choose the data level.",
+    "reasonLong": "Keep the reason under 1000 characters.",
+    "invalidInput": "The form holds a value that is not allowed. Reload the page and try again.",
+    "zipMissing": "Choose a zip file.",
+    "zipTooLarge": "The archive is larger than {limit} MB. Leave out node_modules and build output.",
+    "zipEntries": "The archive has more than {limit} entries.",
+    "zipUnsafePath": "The archive contains an unsafe file path.",
+    "zipUnpacksLarge": "The archive unpacks to too much data.",
+    "zipUnreadable": "The file is not a readable zip archive.",
+    "zipEmpty": "The archive has no readable source files.",
+    "repoUrlFull": "Enter a full URL, such as https://github.com/owner/repo.",
+    "repoUrlGithub": "Enter a public GitHub repository, such as https://github.com/owner/repo.",
+    "githubSilent": "GitHub did not answer. Try again, or upload a zip.",
+    "githubLimit": "GitHub's limit for anonymous requests was reached. Try again later, or upload a zip.",
+    "repoNotFound": "The repository or branch was not found. Private repositories are not supported yet; upload a zip instead.",
+    "githubUnexpected": "GitHub returned an unexpected answer.",
+    "repoDownload": "The repository could not be downloaded. Try again, or upload a zip.",
+    "repoTooLarge": "The repository is larger than {limit} MB.",
+    "repoInterrupted": "The download was interrupted. Try again.",
+    "notOwner": "Only the app's owner can submit a new version.",
+    "sameSource": "This is the same source as version {version}. Change something, then submit again.",
+    "cannotRerun": "You cannot run this review.",
+    "alreadyReviewed": "This version is already reviewed.",
+    "reviewRunning": "This review is still running.",
+    "reviewNotFound": "This review was not found.",
+    "reviewerOnly": "Only a security reviewer can decide.",
+    "ownApp": "You own this app, so another reviewer has to decide.",
+    "newerVersion": "A newer version was submitted. Open the app again to see its review.",
+    "notWaiting": "This version is not waiting for a decision.",
+    "reasonShort": "Give a reason of at least 10 characters. It goes into the audit log.",
+    "acceptRisk": "This version has critical findings. Reject it, or confirm that you accept the risk.",
+    "deployOff": "Deploying is not set up on this portal.",
+    "deployNotAllowed": "Only the app's owner or a security reviewer can deploy it.",
+    "deployNotApproved": "Only an approved version can be deployed.",
+    "deployRunning": "This app is already being deployed.",
+    "deployNotStarted": "The deployer did not start. The request is saved, so you can continue it in two minutes.",
+    "deployNothing": "There is no deployment to continue.",
+    "deployStillRunning": "This deployment is still running.",
+    "deployerGone": "The deployer this was started with is not connected.",
+    "sourceMissing": "The stored source was not found.",
+    "archiveUnreadable": "The archive cannot be read.",
+    "archiveRepeatedPath": "The archive holds the same path twice, so it is not clear which file was reviewed.",
+    "archiveMacosx": "The archive holds a __MACOSX folder, which the review does not read. Zip the app without it.",
+    "archiveWrapped": "package.json has to be at the top level of the zip. Archives from GitHub wrap the app in a folder, and deploying those is not supported yet.",
+    "archiveUnread": "The review did not read {path}, so it cannot be deployed. Leave it out and submit again.",
+    "archiveConfig": "Leave {file} out. The portal sets the build and the permissions itself.",
+    "manifestInvalid": "package.json is not valid JSON.",
+    "onlyNext": "Only Next.js apps can be deployed for now.",
+    "lockMissing": "Add package-lock.json, so the deployed packages are the ones that were submitted.",
+    "lockUnreadable": "package-lock.json cannot be read. Create it again with npm 7 or later.",
+    "lockForeign": "{name} does not come from the npm registry. Only registry packages can be deployed.",
+    "versionNotApproved": "This version is not approved.",
+    "versionOutdated": "A newer version was submitted after this approval. Review and approve that one.",
+    "hashMismatch": "The stored source does not match the approved SHA-256. Nothing was deployed.",
+    "gateFailed": "Amplify could not turn on access control, so the approved version was not deployed.",
+    "buildFailed": "The build failed on Amplify. {reason}",
+    "noAddress": "Amplify finished but gave no address.",
+    "siteOpen": "The site did not ask for sign-in, so its address is not published here. An administrator has to check it on Amplify.",
+    "appNameTaken": "The app's name is taken on Amplify.",
+    "uploadFailed": "Uploading the source failed (HTTP {status}).",
+    "awsCall": "An AWS call failed ({name}). The deployer's log has the details."
+  },
+  "findings": {
+    "aiPartial": {"title": "The AI review did not read every file", "detail": "Too large for one AI review: {files}{more, plural, =0 {} other { and # more}}. The static checks did read them.", "suggestion": "Split large files or leave out files the app does not need, or have the security reviewer read them."},
+    "secret": {
+      "title": "{kind, select, aws_access_key {AWS access key ID} aws_secret_key {AWS secret access key} private_key {Private key} github_token {GitHub token} slack_token {Slack token} google_api_key {Google API key} llm_api_key {LLM provider API key} db_url_password {Database URL with a password} other {Hardcoded credential}} in source code",
+      "detail": "Anyone who can read the repository or the built bundle can use this credential.",
+      "suggestion": "Revoke and reissue this credential, since it has already been exposed. Store the new one with `aws amplifygen3 var set '<NAME>' --secret` and read it from process.env in server code."
+    },
+    "envFile": {
+      "title": "Environment file in the source",
+      "detail": "Files like this usually hold credentials, and everyone with access to the repository can read them.",
+      "suggestion": "Remove the file, add it to .gitignore, and commit a .env.example with names only."
+    },
+    "publicEnv": {
+      "title": "Secret exposed through a public variable",
+      "detail": "{name} has a public prefix, so the build copies its value into the browser bundle.",
+      "suggestion": "Drop the public prefix and read the value only in server code."
+    },
+    "authMissing": {
+      "title": "Endpoint without authentication",
+      "detail": "{endpoint} answers any caller. No sign-in check was found in the handler.",
+      "suggestion": "Resolve the signed-in user at the top of the handler and return 401 when there is none, for example with createServerAuth(...).getUser() from @aws-amplifygen3/auth-js/server. Then check that this user may see the data."
+    },
+    "authMiddleware": {
+      "title": "Route relies on middleware alone for sign-in",
+      "detail": "{endpoint} does not check the caller itself. Confirm the middleware matcher covers it.",
+      "suggestion": "Resolve the signed-in user at the top of the handler and return 401 when there is none, for example with createServerAuth(...).getUser() from @aws-amplifygen3/auth-js/server. Then check that this user may see the data."
+    },
+    "rlsDisabled": {
+      "title": "Row level security turned off",
+      "detail": "Every row of this table becomes readable through the Data API by any role that holds a grant.",
+      "suggestion": "Keep row level security on and add a policy per operation that compares the owner column with (select auth.uid())."
+    },
+    "openPolicy": {
+      "title": "Access policy that allows everyone",
+      "detail": "A policy of (true) lets every caller with a grant reach every row.",
+      "suggestion": "Replace true with an ownership or membership condition, such as owner_id = (select auth.uid())."
+    },
+    "sqlInjection": {
+      "title": "SQL built from request values",
+      "detail": "Values are pasted into the SQL text, so a crafted request can read or change other data.",
+      "suggestion": "Use parameters: query(\"select … where id = $1\", [id])."
+    },
+    "evalCode": {
+      "title": "Code run from a string",
+      "detail": "If any part of the string comes from a user, they can run code in this app.",
+      "suggestion": "Parse the input instead, for example with JSON.parse or a lookup of allowed operations."
+    },
+    "openCors": {
+      "title": "Any website can call this API",
+      "detail": "The CORS setting accepts every origin.",
+      "suggestion": "List the company origins that need access."
+    },
+    "manipulation": {
+      "title": "Text that tries to steer the reviewer",
+      "detail": "The source contains instructions aimed at an AI reviewer. They were treated as data and had no effect on this review.",
+      "suggestion": "Remove the text. If it belongs to the app's own prompts, explain that to the security reviewer."
+    },
+    "otherLanguage": {
+      "title": "Code in a language the checks do not cover",
+      "detail": "Only the secret checks ran on {files}{more, plural, =0 {} other { and # more}}. The sign-in and code checks read JavaScript and TypeScript.",
+      "suggestion": "Have the security reviewer read these files before deciding."
+    },
+    "noCode": {
+      "title": "No app code found",
+      "detail": "There was nothing for the sign-in and code checks to read, so a low score says little.",
+      "suggestion": "Check that the right folder or branch was submitted."
+    },
+    "unreadFiles": {
+      "title": "Some submitted files were not reviewed",
+      "detail": "Not read: {files}{more, plural, =0 {} other { and # more}}.",
+      "suggestion": "Submit source only: leave out installed packages and build output, and split very large files."
+    },
+    "aiUnavailable": {
+      "title": "The AI review did not finish",
+      "detail": "Only the static checks ran on this submission.",
+      "suggestion": "Run the review again, or have the security reviewer read the source."
+    },
+    "externalTransfer": {
+      "title": "Company data may leave the company",
+      "detail": "This app handles {level, select, public {public} internal {internal} confidential {confidential} other {restricted}} data and sends a request to {host}.",
+      "suggestion": "Confirm that {host} is an approved destination and send only the fields it needs, or remove the call."
+    },
+    "personalDataInLogs": {
+      "title": "Personal data written to logs",
+      "detail": "Logs are kept longer and read by more people than the data itself.",
+      "suggestion": "Log an ID or a count instead of the record."
+    }
+  }
+}

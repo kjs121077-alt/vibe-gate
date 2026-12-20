@@ -1,0 +1,63 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ManagedAppsOnly",
+      "Effect": "Allow",
+      "Action": [
+        "amplifygen3:CreateApp",
+        "amplifygen3:TagResource",
+        "amplifygen3:GetApp",
+        "amplifygen3:PutIdentityProviderConfig",
+        "amplifygen3:GetIdentityProviderConfig",
+        "amplifygen3:EnableAccessControl",
+        "amplifygen3:GetAccessControl",
+        "amplifygen3:CreateDeployment",
+        "amplifygen3:GetDeployment",
+        "amplifygen3:ListDeploymentsForEnvironment"
+      ],
+      "Resource": [
+        "arn:aws:amplifygen3:__REGION__:__ACCOUNT__:app/vg-*",
+        "arn:aws:amplifygen3:__REGION__:__ACCOUNT__:app/vg-*/*"
+      ]
+    },
+    {
+      "Sid": "UploadSource",
+      "Effect": "Allow",
+      "Action": "amplifygen3:CreateSourceUpload",
+      "Resource": "*"
+    },
+    {
+      "Sid": "GiveAppsTheMinimalRole",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::__ACCOUNT__:role/vibe-gate-managed-app",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "amplifygen3.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "PortalDatabase",
+      "Effect": "Allow",
+      "Action": "amplifygen3:Connect",
+      "Resource": "arn:aws:amplifygen3:__REGION__:__ACCOUNT__:app/vibe-gate/environment/preview/branch/source-upload"
+    },
+    {
+      "Sid": "PortalDatabaseToken",
+      "Effect": "Allow",
+      "Action": "signin:CreateOAuth2Token",
+      "Resource": "arn:aws:signin:__REGION__:__ACCOUNT__:service-principal/amplifygen3.amazonaws.com"
+    },
+    {
+      "Sid": "Logs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:__REGION__:__ACCOUNT__:log-group:/aws/lambda/vibe-gate-deployer:*"
+    }
+  ]
+}

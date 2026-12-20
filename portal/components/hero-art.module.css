@@ -1,0 +1,270 @@
+/* Everything below rests in its finished state, so the picture is whole without animation. */
+.second,
+.caret,
+.dot,
+.glyph {
+  opacity: 0;
+}
+
+.line {
+  transform-box: fill-box;
+  transform-origin: left;
+}
+
+.cover {
+  transform: scaleX(0);
+  transform-box: fill-box;
+  transform-origin: right;
+}
+
+.spark {
+  transform-origin: 0 0;
+}
+
+.shield,
+.sparkle,
+.eye {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.leaf {
+  transform-origin: 1312px 888px;
+}
+
+.tick {
+  stroke-dasharray: 1;
+}
+
+.finger {
+  transform-origin: 685px 856px;
+}
+
+.finger:nth-child(2) {
+  transform-origin: 683px 876px;
+}
+
+.finger:nth-child(3) {
+  transform-origin: 668px 900px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /*
+   * Two requests of 8s each make a round of 16s. In each: the request is typed (0 to 1.6s), AI thinks
+   * (to 2.5s), the code comes line by line (to 4.5s), and the shield approves it.
+   */
+  .screen {
+    animation: screen 16s linear both infinite;
+  }
+
+  .second {
+    opacity: 1;
+  }
+
+  .cover {
+    animation: cover 16s steps(18, jump-none) both infinite;
+  }
+
+  .dot {
+    animation: think 16s linear both infinite;
+  }
+
+  .spark {
+    animation: pulse 1.6s ease-in-out infinite alternate;
+  }
+
+  .line {
+    animation: type 16s ease-out both infinite;
+  }
+
+  .caret {
+    animation: caret 16s ease-out infinite;
+  }
+
+  .shield {
+    animation: stamp 8s ease-out infinite;
+  }
+
+  .plate {
+    animation: approve 8s linear infinite;
+  }
+
+  .tick {
+    animation: tick 8s ease-out infinite;
+  }
+
+  /* Uneven lengths, so the three never fall into step. */
+  .finger {
+    animation: tap 0.52s ease-in-out infinite;
+  }
+
+  .finger:nth-child(2) {
+    animation-duration: 0.38s;
+  }
+
+  .finger:nth-child(3) {
+    animation-duration: 0.45s;
+    animation-delay: -0.2s;
+  }
+
+  .glyph {
+    animation: rise 4.2s ease-out infinite;
+  }
+
+  g:nth-child(2) > .glyph {
+    animation-delay: 1.4s;
+  }
+
+  g:nth-child(3) > .glyph {
+    animation-delay: 2.8s;
+  }
+
+  .eye {
+    animation: blink 5.3s infinite;
+  }
+
+  .leaf {
+    animation: sway 2.4s ease-in-out infinite alternate;
+  }
+
+  .leaf:nth-of-type(2) {
+    animation-duration: 3s;
+    animation-delay: -1.5s;
+  }
+
+  .leaf:nth-of-type(3) {
+    animation-duration: 2.1s;
+    animation-delay: -2.2s;
+  }
+
+  .plant:hover .leaf {
+    animation-name: rustle;
+    animation-duration: 0.45s;
+  }
+
+  .trail {
+    animation: flow 2.4s linear infinite;
+  }
+
+  .glide {
+    animation: glide 4s ease-in-out infinite alternate;
+  }
+
+  .plane:hover .glide {
+    animation: fly 1.4s ease-in-out infinite;
+  }
+
+  .sparkle {
+    animation: twinkle 2.8s ease-in-out infinite alternate;
+  }
+
+  .sparkle:nth-of-type(2) {
+    animation-delay: -1.6s;
+  }
+
+  .paused * {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes screen {
+  0% { opacity: 0; }
+  1%, 47.5% { opacity: 1; }
+  49.5%, 100% { opacity: 0; }
+}
+
+@keyframes cover {
+  0%, 1.5% { transform: none; }
+  10%, 100% { transform: scaleX(0); }
+}
+
+@keyframes think {
+  0%, 10.5% { opacity: 0; transform: none; }
+  11.5% { opacity: 1; transform: translateY(-9px); }
+  12.5% { opacity: 1; transform: none; }
+  13.5% { opacity: 1; transform: translateY(-9px); }
+  14.5% { opacity: 1; transform: none; }
+  15%, 100% { opacity: 0; transform: none; }
+}
+
+@keyframes pulse {
+  from { transform: scale(0.8); }
+  to { transform: scale(1.12) rotate(12deg); }
+}
+
+@keyframes type {
+  0% { transform: scaleX(0); }
+  2%, 45% { transform: none; }
+  45.1%, 100% { transform: scaleX(0); }
+}
+
+@keyframes caret {
+  0% { transform: none; opacity: 1; }
+  2% { transform: translateX(var(--w)); opacity: 1; }
+  2.1%, 100% { transform: translateX(var(--w)); opacity: 0; }
+}
+
+@keyframes stamp {
+  0%, 56% { transform: scale(0.9); }
+  60% { transform: scale(1.1); }
+  64%, 94% { transform: none; }
+  100% { transform: scale(0.9); }
+}
+
+@keyframes approve {
+  0%, 56% { fill: #d7c4ff; }
+  59%, 94% { fill: #7847e6; }
+  100% { fill: #d7c4ff; }
+}
+
+@keyframes tick {
+  0%, 60% { stroke-dashoffset: 1; opacity: 0; }
+  60.5% { stroke-dashoffset: 1; opacity: 1; }
+  66%, 94% { stroke-dashoffset: 0; opacity: 1; }
+  97%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes tap {
+  0%, 35%, 100% { transform: none; }
+  65% { transform: rotate(-13deg); }
+}
+
+@keyframes rise {
+  0% { transform: translateY(10px) scale(0.5); opacity: 0; }
+  15% { opacity: 1; }
+  45% { opacity: 1; }
+  70%, 100% { transform: translateY(-120px) rotate(10deg); opacity: 0; }
+}
+
+@keyframes blink {
+  0%, 94%, 100% { scale: 1 1; }
+  97% { scale: 1 0.1; }
+}
+
+@keyframes sway {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(6deg); }
+}
+
+@keyframes rustle {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(10deg); }
+}
+
+@keyframes flow {
+  to { stroke-dashoffset: -60; }
+}
+
+@keyframes glide {
+  from { transform: translate(-3px, 5px); }
+  to { transform: translate(7px, -9px); }
+}
+
+@keyframes fly {
+  50% { transform: translate(46px, -26px); }
+}
+
+@keyframes twinkle {
+  from { transform: scale(0.65) rotate(0deg); opacity: 0.5; }
+  to { transform: scale(1.1) rotate(20deg); opacity: 1; }
+}
